@@ -1,0 +1,15 @@
+# Tasklist Application – Python dependencies
+# ─────────────────────────────────────────────
+# The application uses only Python standard-library modules:
+#   - tkinter  (GUI)
+#   - sqlite3  (database)
+#   - hashlib  (password hashing)
+#   - os       (file paths, random bytes)
+#   - sys      (path manipulation)
+#   - datetime (timestamp generation)
+#
+# No third-party packages are required.
+# If you wish to swap hashlib for bcrypt, install it with:
+#   pip install bcrypt
+#
+# Minimum Python version: 3.10  (uses X | Y union type hints)
