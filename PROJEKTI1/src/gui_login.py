@@ -14,18 +14,9 @@ import auth
 
 
 class RegisterWindow(tk.Toplevel):
-    """
-    A modal pop-up window that allows a new user to register an account.
-    Inherits from tk.Toplevel so it appears above the login window.
-    """
 
     def __init__(self, parent):
-        """
-        Initialises the registration window.
 
-        Args:
-            parent: The parent Tkinter widget (LoginWindow).
-        """
         super().__init__(parent)
         self.parent = parent
         self.title("Create Account")
@@ -99,11 +90,7 @@ class RegisterWindow(tk.Toplevel):
         self.bind("<Return>", lambda event: self._on_register())
 
     def _on_register(self):
-        """
-        Validates inputs and calls auth.register_user().
-        Shows a success message and closes the window on success,
-        or an error messagebox on failure.
-        """
+
         username = self.username_var.get()
         password = self.password_var.get()
         confirm  = self.confirm_password_var.get()
@@ -128,21 +115,9 @@ class RegisterWindow(tk.Toplevel):
 
 
 class LoginWindow:
-    """
-    The main login window displayed when the application starts.
-    On successful authentication it hands control to the callback
-    provided by app.py, which opens the main task window.
-    """
 
     def __init__(self, root: tk.Tk, on_login_success):
-        """
-        Initialises the login window.
 
-        Args:
-            root             (tk.Tk): The root Tkinter window.
-            on_login_success (callable): Called with the authenticated user
-                                         row when login succeeds.
-        """
         self.root = root
         self.on_login_success = on_login_success
 
@@ -226,10 +201,7 @@ class LoginWindow:
         self.root.bind("<Return>", lambda event: self._on_login())
 
     def _on_login(self):
-        """
-        Reads the form fields and delegates authentication to auth.login_user().
-        Calls on_login_success(user) on a valid login, or shows an error.
-        """
+
         username = self.username_var.get()
         password = self.password_var.get()
 

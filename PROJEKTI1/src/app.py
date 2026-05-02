@@ -29,39 +29,20 @@ from gui_main import MainWindow
 
 
 class TasklistApp:
-    """
-    Central application controller.
-
-    Manages the lifecycle of the login and main windows and ensures
-    that only the appropriate window is visible at any given time.
-    """
 
     def __init__(self):
-        """
-        Initialises the application:
-          1. Ensures the database (and tables) exist.
-          2. Creates the root Tkinter window.
-          3. Displays the login window.
-        """
-        # Step 1: Bootstrap database
+
         database.initialize_database()
 
-        # Step 2: Create the invisible root window (acts as the persistent
-        #         Tkinter event loop anchor; the login window is drawn on it)
         self.root = tk.Tk()
-        self.root.withdraw()  # Hide until the login window is set up
+        self.root.withdraw()  
 
-        # Reference to the currently open main window (if any)
         self._main_window: MainWindow | None = None
 
-        # Step 3: Show the login window
         self._show_login()
 
     def _show_login(self):
-        """
-        Creates and displays the LoginWindow.
-        This is called both at startup and after a logout.
-        """
+
         # Show the root window (which hosts the login UI)
         self.root.deiconify()
 
@@ -72,14 +53,7 @@ class TasklistApp:
         )
 
     def _on_login_success(self, user):
-        """
-        Callback invoked by LoginWindow after a valid login.
 
-        Hides the login window and opens the main task window.
-
-        Args:
-            user (sqlite3.Row): The authenticated user record.
-        """
         # Hide the login root window
         self._login_window.hide()
 
@@ -91,23 +65,15 @@ class TasklistApp:
         )
 
     def _on_logout(self):
-        """
-        Callback invoked by MainWindow when the user logs out.
 
-        Cleans up the main window reference and returns to the login screen.
-        """
         self._main_window = None
         self._show_login()
 
     def run(self):
-        """
-        Starts the Tkinter event loop.  This call blocks until the
-        application window is closed.
-        """
+
         self.root.mainloop()
 
 
-# ── Entry point ────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     app = TasklistApp()

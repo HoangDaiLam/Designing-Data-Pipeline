@@ -46,16 +46,6 @@ def _hash_password(plain_password: str, salt: str | None = None) -> str:
 
 
 def _verify_password(plain_password: str, stored_hash: str) -> bool:
-    """
-    Verifies a plain-text password against a previously stored hash.
-
-    Args:
-        plain_password (str): The raw password the user supplied at login.
-        stored_hash    (str): The '<salt>$<hash>' string from the database.
-
-    Returns:
-        bool: True if the password matches, False otherwise.
-    """
     try:
         salt, _ = stored_hash.split("$", 1)
         # Re-hash the supplied password with the stored salt
@@ -66,24 +56,8 @@ def _verify_password(plain_password: str, stored_hash: str) -> bool:
         return False
 
 
-# ──────────────────────────────────────────────
-#  PUBLIC AUTH FUNCTIONS
-# ──────────────────────────────────────────────
-
 def register_user(username: str, plain_password: str) -> tuple[bool, str]:
-    """
-    Registers a new user by hashing their password and persisting the
-    record to the database.
 
-    Args:
-        username       (str): Desired username (must be unique).
-        plain_password (str): Raw password chosen by the user.
-
-    Returns:
-        tuple[bool, str]: (True, "success message") on success,
-                          (False, "error message") on failure.
-    """
-    # Basic input validation
     username = username.strip()
     if not username:
         return False, "Username cannot be empty."
@@ -110,19 +84,7 @@ def register_user(username: str, plain_password: str) -> tuple[bool, str]:
 
 
 def login_user(username: str, plain_password: str):
-    """
-    Validates a login attempt by looking up the user and comparing
-    the supplied password against the stored hash.
 
-    Args:
-        username       (str): The username supplied at the login screen.
-        plain_password (str): The raw password supplied at the login screen.
-
-    Returns:
-        tuple[sqlite3.Row | None, str]:
-            - (user_row, "")        on successful authentication.
-            - (None, "error msg")   on failure.
-    """
     username = username.strip()
 
     if not username or not plain_password:

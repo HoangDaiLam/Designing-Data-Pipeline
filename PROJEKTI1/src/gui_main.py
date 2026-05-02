@@ -21,7 +21,6 @@ import database
 # Valid task status options (used in dropdowns)
 TASK_STATUSES = ["Pending", "In Progress", "Completed"]
 
-# Treeview column definitions: (column_id, heading_text, width, anchor)
 COLUMNS = [
     ("id",          "ID",          45,  "center"),
     ("title",       "Title",       200, "w"),
@@ -79,7 +78,7 @@ class TaskFormWindow(tk.Toplevel):
         """Constructs all widgets for the task form."""
         mode_label_text = "Edit Task" if self.edit_mode else "Add New Task"
 
-        # ── Header bar ─────────────────────────────────────
+        # Header bar 
         header = tk.Frame(self, bg="#2980B9", pady=10)
         header.pack(fill=tk.X)
         tk.Label(
@@ -88,7 +87,7 @@ class TaskFormWindow(tk.Toplevel):
             bg="#2980B9", fg="white"
         ).pack()
 
-        # ── Form body ──────────────────────────────────────
+        # Form body
         form = tk.Frame(self, padx=30, pady=15)
         form.pack(fill=tk.BOTH, expand=True)
 
@@ -132,7 +131,7 @@ class TaskFormWindow(tk.Toplevel):
 
         form.columnconfigure(0, weight=1)
 
-        # ── Buttons ────────────────────────────────────────
+        # Buttons
         btn_frame = tk.Frame(self, pady=10)
         btn_frame.pack()
 
@@ -231,7 +230,7 @@ class MainWindow:
 
     def _build_ui(self):
         """Constructs all widgets for the main task management window."""
-        # ── Top header ─────────────────────────────────────
+        # Top header
         header = tk.Frame(self.window, bg="#2C3E50", pady=12)
         header.pack(fill=tk.X)
 
@@ -347,10 +346,7 @@ class MainWindow:
     # ──────────────────────────────────────────────
 
     def refresh_task_list(self):
-        """
-        Fetches all tasks for the current user from the database,
-        applies any active filter / search, then re-populates the Treeview.
-        """
+
         # Clear existing rows
         for row in self.tree.get_children():
             self.tree.delete(row)
@@ -391,18 +387,13 @@ class MainWindow:
         )
 
     def _get_selected_task_id(self) -> int | None:
-        """
-        Returns the primary key (int) of the selected Treeview row,
-        or None if no row is selected.
-        """
+
         selection = self.tree.selection()
         if not selection:
             return None
         return int(selection[0])
 
-    # ──────────────────────────────────────────────
     #  BUTTON HANDLERS
-    # ──────────────────────────────────────────────
 
     def _on_add_task(self):
         """Opens the TaskFormWindow in 'add' mode."""
@@ -496,9 +487,6 @@ class MainWindow:
         """Called when the window's 'X' button is clicked; treats it as logout."""
         self._on_logout()
 
-    # ──────────────────────────────────────────────
-    #  SORTING
-    # ──────────────────────────────────────────────
 
     def _sort_column(self, column_id: str):
         """
